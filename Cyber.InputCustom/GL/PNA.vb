@@ -22,7 +22,10 @@ Public Class PNA
     Dim EditMa_lo, EditTk_VT As New Cyber.Fill.CyberColumnGridView 'Cyber.SmLists.EditLookUp
     Dim EditMa_VT, EditMa_Vitri, EditMa_Kho_I, EditMa_Vv_I, EditMa_phi_i, EditMa_HD_I, EditMa_Sp_I, EditMa_ku_I, EditMa_TTLN_i, EditMa_TTCP_i, EditMa_BP_I, EditMa_HS_I, EditMa_CD_I, EditMa_TD1_I, EditMa_TD2_I, EditMa_TD3_I, EditMa_TD4_I, EditMa_TD5_I As New Cyber.Fill.CyberColumnGridView 'Cyber.SmLists.EditLookUp
     Dim Editma_Db_I, EditMa_Xe_I, EditMa_KX_I, EditMa_Tuyen_I, EditMa_Ts, EditMa_Cc As New Cyber.Fill.CyberColumnGridView 'Cyber.SmLists.EditLookUp
-    Dim EditTen_Vt, EditDvt, EditTen_kho_i, EditTen_Tk_VT, EditSo_Luong, EditGia_NT0, EditGia0, EditGia_NT, EditTien_NT0, EditTien0, EditCP_NT, EditCP, EditGia, EditTien_NT, EditTien, EditDien_Giaii, EditSo_So, EditSo_Po, EditSo_Ro, EditSo_VT As New Cyber.Fill.CyberColumnGridView 'DevExpress.XtraEditors.Repository.RepositoryItemTextEdit
+    Dim EditTen_Vt, EditDvt, EditTen_kho_i, EditTen_Tk_VT, EditSo_Luong, EditSo_Luong1, EditGia_NT0, EditGia0, EditGia_NT, EditTien_NT0, EditTien0, EditCP_NT, EditCP, EditGia, EditTien_NT, EditTien, EditDien_Giaii, EditSo_So, EditSo_Po, EditSo_Ro, EditSo_VT As New Cyber.Fill.CyberColumnGridView 'DevExpress.XtraEditors.Repository.RepositoryItemTextEdit
+
+    Dim EditSua_Thue, EditThue_NT, EditThue_Suat As New Cyber.Fill.CyberColumnGridView
+
 #End Region
 #Region "Khai bao bien Private"
     Dim M_Ct, M_Ph As String
@@ -52,14 +55,14 @@ Public Class PNA
         Dt_DetailTmp = Dt_Detail.Clone
         Dt_Master = M_DsData.Tables(1)
         Dt_DetailVat = M_DsData.Tables(2)
-        Dt_DetailVatTmp = Dt_DetailVat.Clone
+        Dt_DetailVaTTmp = Dt_DetailVat.Clone
         '-------------------------------------
         Dv_Detail = New DataView(Dt_Detail)
         Dv_DetailTmp = New DataView(Dt_DetailTmp)
         Dv_Master = New DataView(Dt_Master)
 
         Dv_DetailVat = New DataView(Dt_DetailVat)
-        Dv_DetailVatTmp = New DataView(Dt_DetailVatTmp)
+        Dv_DetailVaTTmp = New DataView(Dt_DetailVaTTmp)
         '-------------------------------------
         Detail.DataSource = Dv_DetailTmp
         Me.DetailGRV.GridControl = Me.Detail
@@ -148,11 +151,6 @@ Public Class PNA
     Private Sub V_SetProperty()
         Me.Mode = M_Mode
         Me.Stt_Rec = M_Stt_Rec
-
-
-
-
-
         '---
         Dim FixCol As Integer = -1
         FixCol = DrDmct.Item("ColFrozen_master")
@@ -182,6 +180,11 @@ Public Class PNA
         EditDien_Giaii.GetColumn(DetailGRV, "DIEN_GIAII")
 
         EditSo_Luong.GetColumn(DetailGRV, "So_Luong")
+        EditSo_Luong1.GetColumn(DetailGRV, "So_Luong1")
+
+        EditThue_Suat.GetColumn(Me.DetailGRV, "Thue_Suat")
+        EditSua_Thue.GetColumn(Me.DetailGRV, "Sua_Thue")
+        EditThue_NT.GetColumn(Me.DetailGRV, "Thue_NT")
 
         EditGia_NT0.GetColumn(DetailGRV, "Gia_NT0")
         EditGia0.GetColumn(DetailGRV, "Gia0")
@@ -285,7 +288,7 @@ Public Class PNA
         AddHandler TxtMa_Quyen.Leave, AddressOf L_Ma_Quyen
         AddHandler TxtNgay_Ct.Leave, AddressOf V_Ngay_Ct
         AddHandler TxtNgay_LCt.Leave, AddressOf V_Ngay_LCt
-        AddHandler TxtSo_Ct.Enter, AddressOf V_So_Ct
+        AddHandler txtSo_ct.Enter, AddressOf V_So_Ct
         AddHandler TxtMa_NT.Leave, AddressOf L_Ma_NT
         AddHandler TxtTy_Gia.Leave, AddressOf L_Ty_Gia
         '--KH
@@ -331,16 +334,21 @@ Public Class PNA
         AddHandler TxtLenh_SO.Leave, AddressOf L_Lenh_So
         AddHandler TxtLenh_PO.Leave, AddressOf L_Lenh_Po
         AddHandler TxtLenh_RO.Leave, AddressOf L_Lenh_Ro
-        AddHandler TxtLenh_VT.Leave, AddressOf L_Lenh_VT
+        AddHandler TxtLenh_Vt.Leave, AddressOf L_Lenh_VT
     End Sub
     Private Sub V_AddHandler_Detail()
         If Not EditSo_Luong.Column Is Nothing Then AddHandler EditSo_Luong.EditColumn.Leave, AddressOf L_Tinh_Toan
+        If Not EditSo_Luong1.Column Is Nothing Then AddHandler EditSo_Luong1.EditColumn.Leave, AddressOf L_Tinh_Toan
         '----------------------------------------------------------------------------------------------------------
         If Not EditGia_NT0.Column Is Nothing Then AddHandler EditGia_NT0.EditColumn.Leave, AddressOf L_Tinh_Toan
         If Not EditGia0.Column Is Nothing Then AddHandler EditGia0.EditColumn.Leave, AddressOf L_Tinh_Toan
         '----------------------------------------------------------------------------------------------------------
         If Not EditTien_NT0.Column Is Nothing Then AddHandler EditTien_NT0.EditColumn.Leave, AddressOf L_Tinh_Toan
         If Not EditTien0.Column Is Nothing Then AddHandler EditTien0.EditColumn.Leave, AddressOf L_Tinh_Toan
+        '----------------------------------------------------------------------------------------------------------
+        If Not EditThue_Suat.Column Is Nothing Then AddHandler EditThue_Suat.EditColumn.Leave, AddressOf L_Tinh_Toan
+        If Not EditSua_Thue.Column Is Nothing Then AddHandler EditSua_Thue.EditColumn.Leave, AddressOf L_Tinh_Toan
+        If Not EditThue_NT.Column Is Nothing Then AddHandler EditThue_NT.EditColumn.Leave, AddressOf L_Tinh_Toan
         '----------------------------------------------------------------------------------------------------------
         If Not EditCP_NT.Column Is Nothing Then AddHandler EditCP_NT.EditColumn.Leave, AddressOf L_Tinh_Toan
         If Not EditCP.Column Is Nothing Then AddHandler EditCP.EditColumn.Leave, AddressOf L_Tinh_Toan
@@ -452,11 +460,11 @@ Public Class PNA
             Dt_DetailTmp.ImportRow(Dt_Detail.Select("Stt_Rec ='" + M_Stt_Rec.Trim + "'")(i))
         Next
         '------------------------------------
-        Dt_DetailVatTmp.Clear()
-        Dt_DetailVatTmp.AcceptChanges()
+        Dt_DetailVaTTmp.Clear()
+        Dt_DetailVaTTmp.AcceptChanges()
 
         For i = 0 To Dt_DetailVat.Select("Stt_Rec ='" + M_Stt_Rec.Trim + "'").Length - 1
-            Dt_DetailVatTmp.ImportRow(Dt_DetailVat.Select("Stt_Rec ='" + M_Stt_Rec.Trim + "'")(i))
+            Dt_DetailVaTTmp.ImportRow(Dt_DetailVat.Select("Stt_Rec ='" + M_Stt_Rec.Trim + "'")(i))
         Next
         '------------------------------------
         If TxtMa_NT.Text.Trim = "" Then TxtMa_NT.Text = osysvar("M_Ma_NT0").ToString.Trim.ToUpper
@@ -471,7 +479,7 @@ Public Class PNA
             DetailGRV.OptionsBehavior.ReadOnly = False
             If DrDmct.Item("M_Ngay_LCT").ToString.Trim = "1" Then TxtNgay_LCt.ReadOnly = False Else TxtNgay_LCt.ReadOnly = True 'Ngay chu tu nhap: vao hoac tu dong lay theo may chu
             If DrDmct.Item("M_Ngay_CT").ToString.Trim = "1" Then TxtNgay_Ct.ReadOnly = True Else TxtNgay_Ct.ReadOnly = False 'Ngay chu tu nhap: vao hoac tu dong lay theo may chu
-            If DrDmct.Item("M_Au_So_CT").ToString.Trim = "1" Then TxtSo_Ct.ReadOnly = True Else TxtSo_Ct.ReadOnly = False 'Tu dong danh so chung tu
+            If DrDmct.Item("M_Au_So_CT").ToString.Trim = "1" Then txtSo_ct.ReadOnly = True Else txtSo_ct.ReadOnly = False 'Tu dong danh so chung tu
         Else
             DetailGRV.OptionsBehavior.ReadOnly = True
         End If
@@ -507,11 +515,11 @@ Public Class PNA
     End Sub
     Private Sub V_GetNoVoucherAuto()
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
-        If Not DrDmct.Item("M_Au_So_Ct").ToString.Trim = "1" And TxtSo_Ct.Text.Trim <> "" Then Exit Sub
-        If Not TxtSo_Ct.Text.Trim = "" Then Exit Sub
+        If Not DrDmct.Item("M_Au_So_Ct").ToString.Trim = "1" And txtSo_ct.Text.Trim <> "" Then Exit Sub
+        If Not txtSo_ct.Text.Trim = "" Then Exit Sub
         Dim _Ngay_LCt As Date = TxtNgay_LCt.Value
         Dim _Ngay_Ct As Date = TxtNgay_Ct.Value
-        TxtSo_Ct.Text = CyberSupport.V_GetNoVoucherAuto(M_Mode, TxtSo_Ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
+        txtSo_ct.Text = CyberSupport.V_GetNoVoucherAuto(M_Mode, txtSo_ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
     End Sub
 #End Region
 #Region "Valid - Master"
@@ -540,15 +548,16 @@ Public Class PNA
             TxtMa_Kh.Text = DrReturn.Item("Ma_KH")
             TxtTen_kh.Text = DrReturn.Item("Ten_KH")
             TxtDia_Chi.Text = IIf(TxtDia_Chi.Text.Trim = "", DrReturn.Item("Dia_Chi"), TxtDia_Chi.Text)
-            If txtOng_ba.Text.Trim = "" Then If DrReturn.Table.Columns.Contains("Ong_Ba") Then txtOng_ba.Text = DrReturn.Item("Ong_Ba")
+            txtOng_ba.Text = DrReturn.Item("Ong_Ba")
             If txtOng_ba.Text.Trim = "" Then If DrReturn.Table.Columns.Contains("Doi_Tac") Then txtOng_ba.Text = DrReturn.Item("Doi_Tac")
-            If TxtHan_TT.Double = 0 Then If DrReturn.Table.Columns.Contains("han_TT") Then TxtHan_TT.Double = DrReturn.Item("han_TT")
+            TxtHan_TT.Double = DrReturn.Item("han_TT")
 
-            If TxtMa_So_Thue.Text.Trim = "" Then If DrReturn.Table.Columns.Contains("Ma_So_Thue") Then TxtMa_So_Thue.Text = DrReturn.Item("Ma_So_Thue")
-            If TxtTen_KhVAT.Text.Trim = "" Then If DrReturn.Table.Columns.Contains("ten_KhVAT") Then TxtTen_KhVAT.Text = DrReturn.Item("ten_KhVAT")
-            If TxtDia_ChiVAT.Text.Trim = "" Then If DrReturn.Table.Columns.Contains("Dia_ChiVAT") Then TxtDia_ChiVAT.Text = DrReturn.Item("Dia_ChiVAT")
+            TxtMa_So_Thue.Text = DrReturn.Item("Ma_So_Thue")
+            TxtTen_KhVAT.Text = DrReturn.Item("ten_KhVAT")
+            TxtDia_ChiVAT.Text = DrReturn.Item("Dia_ChiVAT")
             If TxtTen_KhVAT.Text.Trim = "" Then TxtTen_KhVAT.Text = TxtTen_kh.Text
             If TxtDia_ChiVAT.Text.Trim = "" Then TxtDia_ChiVAT.Text = TxtDia_Chi.Text
+            txtMa_NX.Text = DrReturn.Item("TK")
             '-----------------------------------------------------------------------------------------------------------
             If TxtMa_Bp_H.Text.Trim = "" Then
                 If DrReturn.Table.Columns.Contains("Ma_BP") Then TxtMa_Bp_H.Text = DrReturn.Item("Ma_BP")
@@ -799,7 +808,7 @@ Public Class PNA
             TxtSo_Hd_Gtgt.Double = 0
             Exit Sub
         End If
-        If ChkSua_Thue.Checked Then TxtSo_Hd_Gtgt.Double = Dv_DetailVatTmp.Count
+        If ChkSua_Thue.Checked Then TxtSo_Hd_Gtgt.Double = Dv_DetailVaTTmp.Count
         If TxtSo_Hd_Gtgt.Double <= 0 Then TxtSo_Hd_Gtgt.Double = 1
     End Sub
 #Region "VAT"
@@ -807,10 +816,10 @@ Public Class PNA
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
         Dim _Ngay_Ct As Date = TxtNgay_Ct.Value
         Dim _Ngay_LCt As Date = TxtNgay_LCt.Value
-        Dim _So_Ct As String = TxtSo_Ct.Text
+        Dim _So_Ct As String = txtSo_ct.Text
         Dim _Ma_Post As String = CbbMa_Post.SelectedValue.ToString.Trim
         Dim _Ma_Dvcs As String = M_Ma_Dvcs.Trim
-        Dim _DtVat As DataTable = Dt_DetailVatTmp.Copy
+        Dim _DtVat As DataTable = Dt_DetailVaTTmp.Copy
         Dim _Ty_Gia As Decimal = V_GetTyGia()
         Dim _Ma_NT As String = TxtMa_NT.Text.Trim
         V_AddVat(_DtVat, _Ma_Post, _Ngay_Ct, _Ngay_LCt, _Ma_NT, _Ty_Gia)
@@ -818,7 +827,7 @@ Public Class PNA
         Dim _ReturnVat As Boolean
         _ReturnVat = CyberVoucher.V_GetVatInput(AppConn, osysvar, M_LAN, M_Para, _Ma_NT, _Ty_Gia, M_Mode, M_Stt_Rec, M_Ma_CT, _Ngay_Ct, _Ngay_LCt, _Ma_Post, DrDmct, _Ma_Dvcs, M_User_Name, _DtVat, DsData, DsHead, DsLookup)
         If Not _ReturnVat Then Exit Sub
-        V_AddVat(_DtVat, Dt_DetailVatTmp)
+        V_AddVat(_DtVat, Dt_DetailVaTTmp)
 
         UpdateTk_Thue_No()
         UpdateList()
@@ -864,7 +873,7 @@ Public Class PNA
                 _DrVat.Item("Ma_Post") = _Ma_Post
                 _DrVat.Item("Ma_NT") = _Ma_NT
                 _DrVat.Item("Ty_Gia") = _Ty_GIa
-                _DrVat.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+                _DrVat.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
                 _DrVat.Item("Ngay_Ct") = _Ngay_Ct
 
                 _DrVat.Item("Ngay_Ct0") = _Ngay_Ct0
@@ -931,7 +940,7 @@ Public Class PNA
             _DrVat.Item("Ma_NT") = _Ma_NT
             _DrVat.Item("Ty_Gia") = _Ty_GIa
 
-            _DrVat.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+            _DrVat.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
             _DrVat.Item("Ngay_Ct") = _Ngay_Ct
             _DrVat.Item("Ngay_Ct0") = _Ngay_Ct0
             _DrVat.Item("So_Ct0") = _So_Ct0
@@ -982,7 +991,7 @@ Public Class PNA
             _DtVat.Rows(iRow).Item("Ma_Dvcs") = TxtMa_Dvcs.Text
             _DtVat.Rows(iRow).Item("Stt_Rec") = M_Stt_Rec
             _DtVat.Rows(iRow).Item("Ma_CT") = M_Ma_CT
-            _DtVat.Rows(iRow).Item("So_Ct") = TxtSo_Ct.Text
+            _DtVat.Rows(iRow).Item("So_Ct") = txtSo_ct.Text
             _DtVat.Rows(iRow).Item("Ngay_CT") = _Ngay_CT
             _DtVat.Rows(iRow).Item("Ma_Post") = CbbMa_Post.SelectedValue
             _DtVat.Rows(iRow).Item("Stt_Rec0") = CyberSupport.GetStt_Rec0(iRow + 1)
@@ -995,8 +1004,8 @@ Public Class PNA
         _DtVatTmp.AcceptChanges()
     End Sub
     Private Sub UpdateTk_Thue_No()
-        TxtSo_Hd_Gtgt.Double = Dt_DetailVatTmp.Rows.Count
-        If Dt_DetailVatTmp.Rows.Count = 0 Then
+        TxtSo_Hd_Gtgt.Double = Dt_DetailVaTTmp.Rows.Count
+        If Dt_DetailVaTTmp.Rows.Count = 0 Then
             TxtTk_Thue_No.Text = ""
             Exit Sub
         End If
@@ -1004,9 +1013,9 @@ Public Class PNA
 
         Dim _Tk_Thue_No As String = ""
         Dim _Chk As Boolean = False
-        For iRow As Integer = 0 To Dt_DetailVatTmp.Rows.Count - 1
-            If _Tk_Thue_No = "" Then _Tk_Thue_No = Dt_DetailVatTmp.Rows(iRow).Item("Tk_Thue_No").ToString.Trim
-            If Dt_DetailVatTmp.Rows(iRow).Item("Tk_Thue_No").ToString.Trim.ToUpper = TxtTk_Thue_No.Text.Trim.ToUpper Then _Chk = True
+        For iRow As Integer = 0 To Dt_DetailVaTTmp.Rows.Count - 1
+            If _Tk_Thue_No = "" Then _Tk_Thue_No = Dt_DetailVaTTmp.Rows(iRow).Item("Tk_Thue_No").ToString.Trim
+            If Dt_DetailVaTTmp.Rows(iRow).Item("Tk_Thue_No").ToString.Trim.ToUpper = TxtTk_Thue_No.Text.Trim.ToUpper Then _Chk = True
         Next
         If Not _Chk And _Tk_Thue_No.Trim <> "" Then TxtTk_Thue_No.Text = _Tk_Thue_No
     End Sub
@@ -1108,11 +1117,61 @@ Public Class PNA
         Next
         '--------------------------------------------------------------------------------------------------------
         Dv_DetailTmp.Table.AcceptChanges()
-        V_Phan_Bo_Thue()
+        'V_Phan_Bo_Thue()
     End Sub
 #End Region
 #Region "Valid - Detail"
 #Region "Valid - Detail - Core"
+    Private Sub V_Tinh_Thue_CK()
+        If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
+        Dim nTy_Gia As Decimal = V_GetTyGia()
+        Dim nT_Tien_NT2 As Decimal = TxtT_Tien_NT.Double
+        Dim nT_Tien2 As Decimal = TxtT_Tien.Double
+        Dim nT_Thue_Nt As Decimal = 0
+        Dim nT_Thue As Decimal = 0
+        Dim nT_Ck_Nt As Decimal = 0
+        Dim nT_Ck As Decimal = 0
+
+        If Not ChkSua_Thue.Checked Then
+            Dim nThue_Suat As Decimal = TxtThue_Suat.Double
+            Dim nT_Tien_Hang_NT As Decimal = TxtT_Tien_NT.Double
+            For iRow As Integer = 0 To Dv_DetailTmp.Count - 1
+                nT_Thue_Nt = nT_Thue_Nt + Dv_DetailTmp.Item(iRow).Item("Thue_nt")
+                nT_Thue = nT_Thue + Dv_DetailTmp.Item(iRow).Item("Thue")
+            Next
+            TxtT_thue_NT.Double = nT_Thue_Nt
+            TxtT_thue_NT.Refresh()
+        End If
+
+        nT_Thue_Nt = TxtT_thue_NT.Double
+
+        If nTy_Gia <> 1 Then
+            nT_Thue = CyberSupport.V_Round(nT_Thue_Nt * nTy_Gia, M_R_TIEN)
+            nT_Ck = CyberSupport.V_Round(nT_Ck_Nt * nTy_Gia, M_R_TIEN)
+        Else
+            nT_Thue = nT_Thue_Nt
+            nT_Ck = nT_Ck_Nt
+        End If
+        TxtT_Thue.Double = nT_Thue
+        TxtT_thue_NT.Double = nT_Thue_Nt
+
+    End Sub
+    Private Sub TinhThue(ByVal iRow As Integer)
+        If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
+        Dim nTy_Gia As Decimal = V_GetTyGia()
+        Dv_DetailTmp.Item(iRow).BeginEdit()
+        If Dv_DetailTmp.Item(iRow).Item("Sua_Thue").ToString.Trim <> "1" Then
+            Dv_DetailTmp.Item(iRow).Item("Thue") = Math.Round((Dv_DetailTmp.Item(iRow).Item("Tien")) * Dv_DetailTmp.Item(iRow).Item("Thue_Suat") / 100, 0, MidpointRounding.AwayFromZero)
+            Dv_DetailTmp.Item(iRow).Item("Thue_nt") = Math.Round((Dv_DetailTmp.Item(iRow).Item("Tien_nt")) * Dv_DetailTmp.Item(iRow).Item("Thue_Suat") / 100, 0, MidpointRounding.AwayFromZero)
+        End If
+
+        If Dt_DetailTmp.Columns.Contains("Tien0") Then Dv_DetailTmp.Item(iRow).Item("Tien0") = Dv_DetailTmp.Item(iRow).Item("Tien")
+        If nTy_Gia = "1" Then
+            Dv_DetailTmp.Item(iRow).Item("Thue") = Dv_DetailTmp.Item(iRow).Item("Thue_nt")
+        Else : Dv_DetailTmp.Item(iRow).Item("Thue") = CyberSupport.V_Round(Dv_DetailTmp.Item(iRow).Item("Thue_nt") * nTy_Gia, M_R_TIEN)
+        End If
+        Dv_DetailTmp.Item(iRow).EndEdit()
+    End Sub
     Private Sub UpdateList()
         Dim nT_TIEN_NT0 As Decimal = 0
         Dim nT_TIEN0 As Decimal = 0
@@ -1189,7 +1248,6 @@ Public Class PNA
             nTien_Hang = TxtT_Tien0.Double
             If ChkSua_Thue_CP.Checked Then nTien_Hang_NT = nTien_Hang_NT + TxtT_CP_NT.Text
             If ChkSua_Thue_CP.Checked Then nTien_Hang = nTien_Hang + TxtT_CP.Text
-
             nT_Thue_Nt = CyberSupport.V_Round(nTien_Hang_NT * nThue_Suat / 100, M_R_TIEN_NT)
             nT_Thue = CyberSupport.V_Round(nTien_Hang * nThue_Suat / 100, M_R_TIEN_NT)
             TxtT_thue_NT.Double = nT_Thue_Nt
@@ -1202,16 +1260,44 @@ Public Class PNA
                 nT_Thue = nT_Thue + Dt_DetailVaTTmp.Rows(i).Item("T_Thue")
             Next
             TxtT_thue_NT.Double = nT_Thue_Nt
+
             TxtT_Thue.Double = nT_Thue
         End If
     End Sub
     Private Sub V_Tinh_Toan(ByVal iRow As Integer)
         Dim nTy_Gia As Decimal = V_GetTyGia()
-        '--------------------------------------------------------------------------------
-        If Dv_DetailTmp.Item(iRow).Item("So_Luong") * Dv_DetailTmp.Item(iRow).Item("Gia_NT0") <> 0 Then
+
+        Dim _So_Luong1 As Double = Val(Dv_DetailTmp.Item(iRow).Item("So_Luong1"))
+        Dim _He_So1 As Double = Val(Dv_DetailTmp.Item(iRow).Item("He_So1"))
+
+        If _So_Luong1 <> 0 AndAlso _He_So1 <> 0 Then
             Dv_DetailTmp.Item(iRow).BeginEdit()
-            Dv_DetailTmp.Item(iRow).Item("TIEN_NT0") = CyberSupport.V_Round(Dv_DetailTmp.Item(iRow).Item("So_Luong") * Dv_DetailTmp.Item(iRow).Item("Gia_NT0"), M_R_TIEN_NT)
+
+            Dv_DetailTmp.Item(iRow).Item("So_Luong") =
+                CyberSupport.V_Round(_So_Luong1 * _He_So1, 2)
+
             Dv_DetailTmp.Item(iRow).EndEdit()
+        End If
+
+        '--------------------------------------------------------------------------------
+        'If Dv_DetailTmp.Item(iRow).Item("So_Luong") * Dv_DetailTmp.Item(iRow).Item("Gia_NT0") <> 0 Then
+        '    Dv_DetailTmp.Item(iRow).BeginEdit()
+        '    Dv_DetailTmp.Item(iRow).Item("TIEN_NT0") = CyberSupport.V_Round(Dv_DetailTmp.Item(iRow).Item("So_Luong") * Dv_DetailTmp.Item(iRow).Item("Gia_NT0"), M_R_TIEN_NT)
+        '    Dv_DetailTmp.Item(iRow).EndEdit()
+        'End If
+
+        Dim _So_Luong As Double = Val(Dv_DetailTmp.Item(iRow).Item("So_Luong"))
+        Dim _Tien_NT0 As Double = Val(Dv_DetailTmp.Item(iRow).Item("TIEN_NT0"))
+
+        If _So_Luong <> 0 Then
+
+            Dv_DetailTmp.Item(iRow).BeginEdit()
+
+            Dv_DetailTmp.Item(iRow).Item("Gia_NT0") =
+                CyberSupport.V_Round(_Tien_NT0 / _So_Luong, M_R_TIEN_NT)
+
+            Dv_DetailTmp.Item(iRow).EndEdit()
+
         End If
         '--------------------------------------------------------------------------------
         '----------------VND
@@ -1235,6 +1321,7 @@ Public Class PNA
         Dv_DetailTmp.Item(iRow).EndEdit()
         Dv_DetailTmp.Table.AcceptChanges()
         CyberSupport.V_UpdateGRV(DetailGRV)
+        TinhThue(iRow)
         UpdateList()
     End Sub
     Private Sub L_Tinh_Toan(ByVal sender As System.Object, ByVal e As System.EventArgs)
@@ -1247,7 +1334,7 @@ Public Class PNA
         drvCurren = DetailGRV.GetFocusedRow
         CyberSupport.V_UpdateGRV(DetailGRV)
         V_Tinh_Toan(iRow)
-        V_Tinh_Tien()
+        'V_Tinh_Tien()
     End Sub
     Private Sub E_Dien_Giaii(ByVal sender As System.Object, ByVal e As System.EventArgs)
         If Not (M_Mode = "M") Then Exit Sub
@@ -1300,11 +1387,23 @@ Public Class PNA
         Dim _TK_VT As String = DrReturn.Item("TK_Vt")
         Dim _Ma_kho As String = DrReturn.Item("Ma_kho")
         Dim _Ma_Vitri As String = DrReturn.Item("Ma_Vitri")
+        Dim _So_Luong1 As Decimal = DrReturn.Item("So_Luong1")
+        Dim _Ma_thue As String = DrReturn.Item("Ma_thue")
+        Dim _Thue_suat As String = DrReturn.Item("Thue_suat")
 
         Dv_DetailTmp.Item(iRow).BeginEdit()
         If Dt_DetailTmp.Columns.Contains("Tk_VT") Then Dv_DetailTmp.Item(iRow).Item("Tk_VT") = _TK_VT
         If Dt_DetailTmp.Columns.Contains("Ma_KHo_I") Then Dv_DetailTmp.Item(iRow).Item("Ma_KHo_I") = _Ma_kho
         If Dt_DetailTmp.Columns.Contains("Ma_Vitri") Then Dv_DetailTmp.Item(iRow).Item("Ma_Vitri") = _Ma_Vitri
+
+        'Dv_DetailTmp.Item(iRow).Item("He_SO1") = IIf(Dv_DetailTmp.Item(iRow).Item("He_SO1") = 0, _So_Luong1, Dv_DetailTmp.Item(iRow).Item("He_SO1"))
+        Dv_DetailTmp.Item(iRow).Item("He_SO1") = _So_Luong1
+
+        Dv_DetailTmp.Item(iRow).Item("Ma_thue") = _Ma_thue
+        Dv_DetailTmp.Item(iRow).Item("Thue_suat") = _Thue_suat
+
+
+
         Dv_DetailTmp.Item(iRow).EndEdit()
         Dv_DetailTmp.Table.AcceptChanges()
         V_SetPricePurChase(iRow)
@@ -1561,26 +1660,26 @@ Public Class PNA
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
         If DrDmct.Item("M_Au_So_Ct").ToString.Trim = "1" Then Exit Sub
 
-        If Not TxtSo_Ct.Text.Trim = "" Then Exit Sub
+        If Not txtSo_ct.Text.Trim = "" Then Exit Sub
         Dim _Ngay_LCt As Date = TxtNgay_LCt.Value
         Dim _Ngay_Ct As Date = TxtNgay_Ct.Value
-        TxtSo_Ct.Text = CyberSupport.V_GetNoVoucher(M_Mode, TxtSo_Ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
+        txtSo_ct.Text = CyberSupport.V_GetNoVoucher(M_Mode, txtSo_ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
     End Sub
     Private Sub V_Ngay_LCt(ByVal sender As Object, ByVal e As System.EventArgs)
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
         If DrDmct.Item("M_Au_So_Ct").ToString.Trim = "1" Then Exit Sub
-        If Not TxtSo_Ct.Text.Trim = "" Then Exit Sub
+        If Not txtSo_ct.Text.Trim = "" Then Exit Sub
         Dim _Ngay_LCt As Date = TxtNgay_LCt.Value
         Dim _Ngay_Ct As Date = TxtNgay_Ct.Value
-        TxtSo_Ct.Text = CyberSupport.V_GetNoVoucher(M_Mode, TxtSo_Ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
+        txtSo_ct.Text = CyberSupport.V_GetNoVoucher(M_Mode, txtSo_ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
     End Sub
     Private Sub V_So_Ct(ByVal sender As Object, ByVal e As System.EventArgs)
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
         If DrDmct.Item("M_Au_So_Ct").ToString.Trim = "1" Then Exit Sub
-        If Not TxtSo_Ct.Text.Trim = "" Then Exit Sub
+        If Not txtSo_ct.Text.Trim = "" Then Exit Sub
         Dim _Ngay_LCt As Date = TxtNgay_LCt.Value
         Dim _Ngay_Ct As Date = TxtNgay_Ct.Value
-        TxtSo_Ct.Text = CyberSupport.V_GetNoVoucher(M_Mode, TxtSo_Ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
+        txtSo_ct.Text = CyberSupport.V_GetNoVoucher(M_Mode, txtSo_ct.Text, M_Stt_Rec, _Ngay_Ct, _Ngay_LCt, M_Ma_CT, M_Ma_Dvcs, M_User_Name, AppConn, CyberSmlib)
     End Sub
 #End Region
 #Region "Ty gia -  Ngoai te"
@@ -1710,7 +1809,7 @@ Public Class PNA
         '----------------------------------------------------------------------------------------------------------------------
         If Not ChkRightsVoucher("L") Then Exit Sub
         '----------------------------------------------------------------------------------------------------------------------
-        'V_GetNoVoucherAuto() ' Tao So Chung tu tu dong
+        V_GetNoVoucherAuto() ' Tao So Chung tu tu dong
         '----------------------------------------------------------------------------------------------------------------------
         If Not ChkVsave() Then Exit Sub 'Kiem tra va Update du lieu chuong tri
         '----------------------------------------------------------------------------------------------------------------------
@@ -1721,7 +1820,7 @@ Public Class PNA
         V_PB_CP_SL(sender, e)
         V_PB_CP_Tien(sender, e)
         V_Phan_Bo_Tien()
-        If Not CyberSupport.V_ChkExistNovoucher(AppConn, osysvar, M_LAN, DrDmct, M_Mode, M_Stt_Rec, M_Ma_CT, TxtSo_Ct.Text.Trim, _Ngay_Ct, _Ngay_LCt, M_Ma_Dvcs, M_User_Name, CyberSmlib) Then Exit Sub '---Kiem tra trung so chung tu
+        If Not CyberSupport.V_ChkExistNovoucher(AppConn, osysvar, M_LAN, DrDmct, M_Mode, M_Stt_Rec, M_Ma_CT, txtSo_ct.Text.Trim, _Ngay_Ct, _Ngay_LCt, M_Ma_Dvcs, M_User_Name, CyberSmlib) Then Exit Sub '---Kiem tra trung so chung tu
 
         '----------------------------------------------------------------------------------------------------------------------
         Dim DrMasterOld As DataRow
@@ -1743,7 +1842,7 @@ Public Class PNA
         End If
         drMaster.Item("Stt_Rec") = M_Stt_Rec.Trim
         drMaster.Item("Ma_Ct") = M_Ma_CT.Trim
-        drMaster.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+        drMaster.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
         '---Save Post
         CyberSupport.V_SavePost(AppConn, drMaster, CbbMa_Post.SelectedValue, M_Ma_CT, M_User_Name, M_User_Name, CyberSmlib)
         '---------------------------------------------------
@@ -1760,7 +1859,7 @@ Public Class PNA
                 CyberSmodb.AddValueToRow(drMaster, Me)
                 drMaster.Item("Stt_Rec") = M_Stt_Rec.Trim
                 drMaster.Item("Ma_Ct") = M_Ma_CT.Trim
-                drMaster.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+                drMaster.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
             End If
         End If
 
@@ -1830,7 +1929,7 @@ Public Class PNA
         '----------------------------------------------------------------------------------------------------------------------
         If Not CyberSupport.ChkVoucherInput(Me, AppConn, osysvar, M_LAN, DrDmct, M_Mode, M_Ma_CT, _Ngay_Ct, CbbMa_GD.SelectedValue, M_Stt_Rec, CbbMa_Post.SelectedValue, M_Ma_Dvcs, M_User_Name, Dt_DetailTmp, "Ten_Tk,TEN_KH", "TEN_VT,TEN_KHO_I", CyberSmlib, CyberSupport, CyberSmodb, CyberLoading) Then Exit Sub
         '----------------------------------------------------------------------------------------------------------------------
-        If Not CyberSupport.V_ChkExistNovoucher(AppConn, osysvar, M_LAN, DrDmct, M_Mode, M_Stt_Rec, M_Ma_CT, TxtSo_Ct.Text.Trim, _Ngay_Ct, _Ngay_LCt, M_Ma_Dvcs, M_User_Name, CyberSmlib) Then Exit Sub '---Kiem tra trung so chung tu
+        If Not CyberSupport.V_ChkExistNovoucher(AppConn, osysvar, M_LAN, DrDmct, M_Mode, M_Stt_Rec, M_Ma_CT, txtSo_ct.Text.Trim, _Ngay_Ct, _Ngay_LCt, M_Ma_Dvcs, M_User_Name, CyberSmlib) Then Exit Sub '---Kiem tra trung so chung tu
         '----------------------------------------------------------------------------------------------------------------------
 
         If Not Add2Database() Then Return
@@ -1859,7 +1958,7 @@ Public Class PNA
             Dt_DetailTmp.Rows(iRow).Item("Ma_Ct") = M_Ma_CT
             Dt_DetailTmp.Rows(iRow).Item("Ngay_Ct") = TxtNgay_Ct.Value
             Dt_DetailTmp.Rows(iRow).Item("Tk_Thue_I") = TxtTk_Thue_No.Text
-            Dt_DetailTmp.Rows(iRow).Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+            Dt_DetailTmp.Rows(iRow).Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
             Dt_DetailTmp.Rows(iRow).Item("Stt_Rec0") = CyberSupport.GetStt_Rec0(iRow + 1)
             If TxtMa_Bp_H.Text.Trim <> "" Then Dt_DetailTmp.Rows(iRow).Item("Ma_Bp_I") = TxtMa_Bp_H.Text.Trim
             If txtMa_HS_H.Text.Trim <> "" Then Dt_DetailTmp.Rows(iRow).Item("Ma_HS_I") = txtMa_HS_H.Text.Trim
@@ -1872,17 +1971,17 @@ Public Class PNA
         CyberSupport.V_SaveLenh(Dv_DetailTmp, TxtLenh_RO.Text, TxtLenh_PO.Text, TxtLenh_SO.Text, TxtLenh_Vt.Text)
         '-----VAT
         V_CreateVAT()
-        For iRow = 0 To Dt_DetailVatTmp.Rows.Count - 1
-            Dt_DetailVatTmp.Rows(iRow).Item("Stt_Rec") = M_Stt_Rec
-            Dt_DetailVatTmp.Rows(iRow).Item("Ma_Ct") = M_Ma_CT
-            Dt_DetailVatTmp.Rows(iRow).Item("Ngay_Ct") = TxtNgay_Ct.Value
-            If Dt_DetailVatTmp.Columns.Contains("Ngay_LCt") Then Dt_DetailVatTmp.Rows(iRow).Item("Ngay_LCt") = TxtNgay_LCt.Value
-            Dt_DetailVatTmp.Rows(iRow).Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
-            Dt_DetailVatTmp.Rows(iRow).Item("Stt_Rec0") = CyberSupport.GetStt_Rec0(iRow + 1)
-            Dt_DetailVatTmp.Rows(iRow).Item("Ma_Post") = CbbMa_Post.SelectedValue.ToString
-            Dt_DetailVatTmp.Rows(iRow).Item("Ma_CT") = M_Ma_CT
-            Dt_DetailVatTmp.Rows(iRow).Item("Ma_Dvcs") = TxtMa_Dvcs.Text
-            Dt_DetailVatTmp.Rows(iRow).Item("Tk_Du") = TxtTk_Thue_Co.Text
+        For iRow = 0 To Dt_DetailVaTTmp.Rows.Count - 1
+            Dt_DetailVaTTmp.Rows(iRow).Item("Stt_Rec") = M_Stt_Rec
+            Dt_DetailVaTTmp.Rows(iRow).Item("Ma_Ct") = M_Ma_CT
+            Dt_DetailVaTTmp.Rows(iRow).Item("Ngay_Ct") = TxtNgay_Ct.Value
+            If Dt_DetailVaTTmp.Columns.Contains("Ngay_LCt") Then Dt_DetailVaTTmp.Rows(iRow).Item("Ngay_LCt") = TxtNgay_LCt.Value
+            Dt_DetailVaTTmp.Rows(iRow).Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
+            Dt_DetailVaTTmp.Rows(iRow).Item("Stt_Rec0") = CyberSupport.GetStt_Rec0(iRow + 1)
+            Dt_DetailVaTTmp.Rows(iRow).Item("Ma_Post") = CbbMa_Post.SelectedValue.ToString
+            Dt_DetailVaTTmp.Rows(iRow).Item("Ma_CT") = M_Ma_CT
+            Dt_DetailVaTTmp.Rows(iRow).Item("Ma_Dvcs") = TxtMa_Dvcs.Text
+            Dt_DetailVaTTmp.Rows(iRow).Item("Tk_Du") = TxtTk_Thue_Co.Text
             If Dt_DetailVaTTmp.Rows(iRow).Item("Tk_Thue_no").ToString.Trim = "" Then Dt_DetailVaTTmp.Rows(iRow).Item("Tk_Thue_no") = TxtTk_Thue_No.Text
             If Dt_DetailVaTTmp.Columns.Contains("NonVAT") Then Dt_DetailVaTTmp.Rows(iRow).Item("NonVAT") = IIf(ChkNonVAT.Checked, "1", "0")
         Next
@@ -1896,10 +1995,10 @@ Public Class PNA
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
         If ChkSua_Thue.Checked Then Exit Sub
         Dim nCountSo_Detail As Integer = Dv_DetailTmp.Count
-        Dt_DetailVatTmp.Clear()
+        Dt_DetailVaTTmp.Clear()
         '---Add 1 Ban ghi
         Dim drMaster As DataRow
-        drMaster = Dt_DetailVatTmp.NewRow
+        drMaster = Dt_DetailVaTTmp.NewRow
         CyberSmodb.SetValueBlankRow(drMaster)
         CyberSmodb.AddValueToRow(drMaster, Me)
         drMaster.Item("Stt_Rec") = M_Stt_Rec
@@ -1928,7 +2027,7 @@ Public Class PNA
             drMaster.Item("T_Tien_NT") = TxtT_Tien_NT0.Double
             drMaster.Item("T_Tien") = TxtT_Tien0.Double
         End If
-        drMaster.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+        drMaster.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
         '----------------------------------------------------------------------------
         If nCountSo_Detail > 0 Then drMaster.Item("Ma_Vv") = Dt_DetailTmp.Rows(0).Item("Ma_VV_I")
         If nCountSo_Detail > 0 Then drMaster.Item("Ma_HD") = Dt_DetailTmp.Rows(0).Item("Ma_HD_I")
@@ -1948,8 +2047,8 @@ Public Class PNA
         If nCountSo_Detail > 0 Then drMaster.Item("Ma_TD4") = Dt_DetailTmp.Rows(0).Item("Ma_TD4_I")
         If nCountSo_Detail > 0 Then drMaster.Item("Ma_TD5") = Dt_DetailTmp.Rows(0).Item("Ma_TD5_I")
         '----------------------------------------------------------------------------
-        Dt_DetailVatTmp.Rows.Add(drMaster)
-        Dt_DetailVatTmp.AcceptChanges()
+        Dt_DetailVaTTmp.Rows.Add(drMaster)
+        Dt_DetailVaTTmp.AcceptChanges()
     End Sub
     Private Function Add2Database() As Boolean
         Dim drMaster As DataRow
@@ -1969,7 +2068,7 @@ Public Class PNA
         drMaster.Item("Stt_Rec") = M_Stt_Rec.Trim
         drMaster.Item("Ma_Ct") = M_Ma_CT.Trim
         '--------------drMaster.Item("User_Id") = M_User_ID.Trim
-        drMaster.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+        drMaster.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
         '---Save Post
         CyberSupport.V_SavePost(AppConn, drMaster, CbbMa_Post.SelectedValue, M_Ma_CT, M_User_Name, M_User_Name, CyberSmlib)
         If M_Mode.Trim = "M" Then Dt_Master.Rows.Add(drMaster) Else Dt_Master.Rows(CrrRow).EndEdit()
@@ -2019,7 +2118,7 @@ Public Class PNA
         drMaster.Item("Stt_Rec") = M_Stt_Rec.Trim
         drMaster.Item("Ma_Ct") = M_Ma_CT.Trim
         '--------------drMaster.Item("User_Id") = M_User_ID.Trim
-        drMaster.Item("So_Ct") = CyberSupport.V_soct(TxtSo_Ct.Text.Trim)
+        drMaster.Item("So_Ct") = CyberSupport.V_soct(txtSo_ct.Text.Trim)
         '---Save Post
         CyberSupport.V_SavePost(AppConn, drMaster, CbbMa_Post.SelectedValue, M_Ma_CT, M_User_Name, M_User_Name, CyberSmlib)
         If M_Mode.Trim = "M" Then Dt_Master.Rows.Add(drMaster) Else Dt_Master.Rows(CrrRow).EndEdit()
@@ -2095,7 +2194,7 @@ Public Class PNA
         TxtNgay_Ct.Value = _Ngay_Ct_Copy
         TxtNgay_LCt.Value = _Ngay_LCt_Copy
         TxtMa_Quyen.Text = _Ma_Quyen_Copy.Trim
-        TxtSo_Ct.Text = _So_Ct_Copy.Trim
+        txtSo_ct.Text = _So_Ct_Copy.Trim
         M_Mode = "M"
         CyberMe.V_SetEnabled(Me, M_Mode, Dt_Master)
         V_Setstatus()
