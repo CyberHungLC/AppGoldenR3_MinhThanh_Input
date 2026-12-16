@@ -1402,8 +1402,6 @@ Public Class PNA
         Dv_DetailTmp.Item(iRow).Item("Ma_thue") = _Ma_thue
         Dv_DetailTmp.Item(iRow).Item("Thue_suat") = _Thue_suat
 
-
-
         Dv_DetailTmp.Item(iRow).EndEdit()
         Dv_DetailTmp.Table.AcceptChanges()
         V_SetPricePurChase(iRow)
